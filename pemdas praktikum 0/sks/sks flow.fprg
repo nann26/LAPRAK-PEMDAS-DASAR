@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="sks flow"/>
+        <attribute name="authors" value="Nanss"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-16 08:39:50 PM"/>
+        <attribute name="created" value="TmFuc3M7REVTS1RPUC1FNEpPQTNFOzIwMjYtMDktMTY7MDg6MTk6MDggUE07Mjg1Mw=="/>
+        <attribute name="edited" value="TmFuc3M7REVTS1RPUC1FNEpPQTNFOzIwMjYtMDktMTY7MDg6Mzk6NTAgUE07MTsyOTYw"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="semester" type="Integer" array="False" size=""/>
+            <declare name="maxSks" type="Integer" array="False" size=""/>
+            <declare name="ipk" type="Real" array="False" size=""/>
+            <declare name="ambilMkPilihan" type="Boolean" array="False" size=""/>
+            <output expression="&quot;Masukkan Semester:&quot;" newline="True"/>
+            <input variable="semester"/>
+            <output expression="&quot;Masukkan IPK:&quot;" newline="True"/>
+            <input variable="ipk"/>
+            <output expression="&quot;Apakah mengambil mata kuliah pilihan? (true/false):&quot;" newline="True"/>
+            <input variable="ambilMkPilihan"/>
+            <if expression="semester == 1 and ambilMkPilihan">
+                <then>
+                    <output expression="&quot;Mahasiswa semester 1 tidak boleh mengambil mata kuliah pilihan.&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="ipk &gt;= 3.0">
+                        <then>
+                            <assign variable="maxSks" expression="24"/>
+                        </then>
+                        <else>
+                            <if expression="ipk &gt;= 2.5">
+                                <then>
+                                    <assign variable="maxSks" expression="21"/>
+                                </then>
+                                <else>
+                                    <if expression="ipk &gt;= 2.0">
+                                        <then>
+                                            <assign variable="maxSks" expression="18"/>
+                                        </then>
+                                        <else>
+                                            <assign variable="maxSks" expression="15"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <output expression="&quot;Maksimal SKS yang dapat diambil: &quot; &amp; maxSks" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

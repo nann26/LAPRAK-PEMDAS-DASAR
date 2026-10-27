@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="kelulusan"/>
+        <attribute name="authors" value="Nanss"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-16 09:30:42 PM"/>
+        <attribute name="created" value="TmFuc3M7REVTS1RPUC1FNEpPQTNFOzIwMjYtMDktMTY7MDk6MjI6NTIgUE07Mjg0Nw=="/>
+        <attribute name="edited" value="TmFuc3M7REVTS1RPUC1FNEpPQTNFOzIwMjYtMDktMTY7MDk6MzA6NDIgUE07MTsyOTUz"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="jumlahHadir" type="Integer" array="False" size=""/>
+            <declare name="nilaiUts" type="Real" array="False" size=""/>
+            <declare name="nilaiUas" type="Real" array="False" size=""/>
+            <declare name="persenHadir" type="Real" array="False" size=""/>
+            <declare name="nilaiAkhir" type="Real" array="False" size=""/>
+            <declare name="status" type="String" array="False" size=""/>
+            <declare name="predikat" type="String" array="False" size=""/>
+            <input variable="nilaiUts"/>
+            <input variable="nilaiUas"/>
+            <input variable="jumlahHadir"/>
+            <assign variable="persenHadir" expression="(jumlahHadir / 16) * 100"/>
+            <assign variable="nilaiAkhir" expression="(0.4 * nilaiUts) + (0.6 * nilaiUas)"/>
+            <if expression="nilaiAkhir &gt;= 60 and persenHadir &gt;= 75">
+                <then>
+                    <assign variable="status" expression="&quot;LULUS&quot;"/>
+                    <if expression="nilaiAkhir &gt;= 90">
+                        <then>
+                            <assign variable="predikat" expression="&quot;A&quot;"/>
+                        </then>
+                        <else>
+                            <assign variable="predikat" expression="&quot;Non-A&quot;"/>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <assign variable="status" expression="&quot;TIDAK LULUS&quot;"/>
+                    <assign variable="predikat" expression="&quot;-&quot;"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

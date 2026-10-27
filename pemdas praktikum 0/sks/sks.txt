@@ -1,0 +1,31 @@
+Function Main
+    Declare Integer semester
+    Declare Integer maxSks
+    Declare Real ipk
+    Declare Boolean ambilMkPilihan
+
+    Output "Masukkan Semester:"
+    Input semester
+    Output "Masukkan IPK:"
+    Input ipk
+    Output "Apakah mengambil mata kuliah pilihan? (true/false):"
+    Input ambilMkPilihan
+    If semester == 1 and ambilMkPilihan
+        Output "Mahasiswa semester 1 tidak boleh mengambil mata kuliah pilihan."
+    Else
+        If ipk >= 3.0
+            Assign maxSks = 24
+        Else
+            If ipk >= 2.5
+                Assign maxSks = 21
+            Else
+                If ipk >= 2.0
+                    Assign maxSks = 18
+                Else
+                    Assign maxSks = 15
+                End
+            End
+        End
+    End
+    Output "Maksimal SKS yang dapat diambil: " & maxSks
+End
